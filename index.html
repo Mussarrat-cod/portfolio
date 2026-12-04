@@ -3,350 +3,516 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mussarrat Kittur — Systems Online</title>
+<title>Mussarrat Kittur — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<canvas id="starfield"></canvas>
+<div class="page-shell">
 
-<nav>
-  <div class="nav-inner">
-    <a href="#home" class="logo"><span class="dot"></span>MK // PORTFOLIO.SYS</a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Systems</a></li>
-      <li><a href="#projects">Archive</a></li>
-      <li><a href="#experience">Log</a></li>
-      <li><a href="#blog">Transmissions</a></li>
-      <li><a href="#game">Simulator</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
-  </div>
-</nav>
+  <!-- 1. NAVBAR (3 CELLS) -->
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a href="#home" class="nav-logo-cell">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/>
+      </svg>
+      <span>MK // PORTFOLIO.SYS</span>
+    </a>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="boot-line" id="bootLine"></div>
-      <h1>Mussarrat<br>Kittur<span class="accent">.</span></h1>
-      <div class="role-cycle">&gt; <span id="roleCycle"></span><span class="cursor" style="display:inline-block;width:8px;">&nbsp;</span></div>
-      <div class="hero-actions">
-        <a href="#projects" class="btn solid">View Archive</a>
-        <a href="#game" class="btn">Launch Simulator</a>
-        <a href="#contact" class="btn ghost">Open Channel</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hstat"><b>9.40</b><span>CGPA</span></div>
-        <div class="hstat"><b>5+</b><span>Shipped Projects</span></div>
-        <div class="hstat"><b>3</b><span>Internships</span></div>
-        <div class="hstat"><b>1</b><span>Hackathon Win</span></div>
-      </div>
-    </div>
-    <div class="visor-wrap">
-      <div class="visor">
-        <img src="images/profile.jpeg" class="visor-img" alt="Mussarrat Kittur profile picture">
-        <div class="visor-ring"></div>
-        <div class="visor-scan"></div>
-        <div class="visor-core">
-          <div class="visor-id">[ IDENTITY VERIFIED ]</div>
-          <div class="visor-name">M. KITTUR</div>
-          <div class="visor-tag">CSE · B.TECH · MVJCE</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinksCell">☰</button>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <div class="eyebrow">01 // Mission Brief</div>
-    <h2 class="section-title reveal">About the Operator</h2>
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <p>I'm a <b>Computer Science student</b> at MVJ College of Engineering, Bangalore, building my way through full-stack development, machine learning, and anything that lets me ship something people actually use.</p>
-        <p>My comfort zone is the <b>MERN stack</b> — React, Node, Express, MongoDB — but I spend just as much time in <b>Python and scikit-learn</b>, training models and shipping them behind a Flask or Streamlit front door. I care about clean APIs, sane system design, and code that survives contact with real users.</p>
-        <p>Outside of code, I run <b>Inscribe</b>, my college's tech club, and I've helped organize hackathons that pulled in 80+ registrations. I like building things — communities included.</p>
-      </div>
-      <div class="edu-list reveal">
-        <div class="edu-item">
-          <div class="when">Sep 2023 — Present</div>
-          <h4>MVJ College of Engineering, Bangalore</h4>
-          <div class="meta">B.Tech, Computer Science · CGPA 9.40</div>
-        </div>
-        <div class="edu-item">
-          <div class="when">Aug 2021 — Apr 2023</div>
-          <h4>ICS Mahesh PU College, Dharwad</h4>
-          <div class="meta">Pre-University, PCMB · 94%</div>
-        </div>
-        <div class="edu-item">
-          <div class="when">Aug 2020 — Mar 2021</div>
-          <h4>Vinay Chikkatti School, Gadag</h4>
-          <div class="meta">ICSE Matriculation · 79%</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="wrap">
-    <div class="eyebrow">02 // Systems Loadout</div>
-    <h2 class="section-title reveal">Skills &amp; Tools</h2>
-    <p class="section-sub reveal">Everything currently loaded into active memory.</p>
-    <div class="skills-grid reveal">
-      <div class="skill-panel">
-        <h4>Languages</h4>
-        <div class="tag-row">
-          <span class="tag">Java (DSA)</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span>
-        </div>
-      </div>
-      <div class="skill-panel">
-        <h4>Web &amp; Backend</h4>
-        <div class="tag-row">
-          <span class="tag">HTML/CSS</span><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span>
-        </div>
-      </div>
-      <div class="skill-panel">
-        <h4>Databases</h4>
-        <div class="tag-row">
-          <span class="tag">MongoDB</span><span class="tag">MySQL</span><span class="tag">Firebase</span><span class="tag">Firestore</span>
-        </div>
-      </div>
-      <div class="skill-panel">
-        <h4>Cloud &amp; DevOps</h4>
-        <div class="tag-row">
-          <span class="tag">GCP</span><span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">Azure</span>
-        </div>
-      </div>
-      <div class="skill-panel">
-        <h4>AI &amp; Data</h4>
-        <div class="tag-row">
-          <span class="tag">Scikit-learn</span><span class="tag">ML</span><span class="tag">AI Chatbots</span><span class="tag">Prompt Eng.</span>
-        </div>
-      </div>
-      <div class="skill-panel">
-        <h4>Concepts</h4>
-        <div class="tag-row">
-          <span class="tag">OOP</span><span class="tag">DSA</span><span class="tag">System Design</span><span class="tag">Auth</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="wrap">
-    <div class="eyebrow">03 // Mission Archive</div>
-    <h2 class="section-title reveal">Featured Projects</h2>
-    <p class="section-sub reveal">Swap the placeholder links below with your live demo / GitHub URLs.</p>
-    <div class="proj-grid">
-
-      <div class="proj-card reveal">
-        <div class="proj-head ml">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.5"><path d="M4 19V9m6 10V5m6 14v-7" stroke-linecap="round"/></svg>
-        </div>
-        <div class="proj-body">
-          <h3>Loan Prediction System</h3>
-          <ul>
-            <li>ML model predicting loan approval from historical banking data.</li>
-            <li>Logistic Regression, Decision Tree &amp; Random Forest — 85%+ accuracy.</li>
-            <li>Feature engineering + precision/recall/F1 evaluation.</li>
-          </ul>
-          <div class="proj-tags"><span>Python</span><span>scikit-learn</span><span>ML</span></div>
-          <div class="proj-links"><a href="#">Source →</a></div>
-        </div>
-      </div>
-
-      <div class="proj-card reveal">
-        <div class="proj-head ai">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#ffb454" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
-          <img src="images/project-jarvis.png" class="proj-img" alt="Jarvis AI assistant UI screenshot">
-        </div>
-        <div class="proj-body">
-          <h3>AI Virtual Assistant — Jarvis Clone</h3>
-          <ul>
-            <li>Python voice assistant for system commands, web search &amp; email.</li>
-            <li>Modular task-handling pipeline built for easy extensibility.</li>
-          </ul>
-          <div class="proj-tags"><span>Python</span><span>Speech Rec.</span><span>NLP</span></div>
-          <div class="proj-links"><a href="https://mussarrat-cod.github.io/Jarvis-like/">Live Demo →</a></div>
-        </div>
-      </div>
-
-      <div class="proj-card reveal">
-        <div class="proj-head web">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#4fe3e8" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M8 4v5"/></svg>
-          <img src="images/project-placement.png" class="proj-img" alt="Placement Portal UI screenshot">
-        </div>
-        <div class="proj-body">
-          <h3>College Placement Portal</h3>
-          <ul>
-            <li>MERN + Firebase platform connecting students and recruiters.</li>
-            <li>Live at MVJ College of Engineering — real students, real recruiters.</li>
-            <li>Resume analysis + real-time recruiter updates.</li>
-          </ul>
-          <div class="proj-tags"><span>MERN</span><span>Firebase</span><span>ML</span></div>
-          <div class="proj-links"><a href="https://mvjlaunchpad.in/">Live Demo →</a></div>
-        </div>
-      </div>
-
-      <div class="proj-card reveal">
-        <div class="proj-head ai">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#ffb454" stroke-width="1.5"><path d="M5 3v18M5 8h10a4 4 0 010 8H5" stroke-linecap="round"/></svg>
-        </div>
-        <div class="proj-body">
-          <h3>Recipe Generator</h3>
-          <ul>
-            <li>AI app generating recipes from ingredients on hand.</li>
-            <li>Pulls live data from the Spoonacular API.</li>
-          </ul>
-          <div class="proj-tags"><span>Python</span><span>Streamlit</span><span>API</span></div>
-          <div class="proj-links"><a href="#">Live Demo →</a></div>
-        </div>
-      </div>
-
-      <div class="proj-card reveal">
-        <div class="proj-head ml">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.5"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/></svg>
-        </div>
-        <div class="proj-body">
-          <h3>Fake Review Detection System</h3>
-          <ul>
-            <li>SVM, Random Forest &amp; Logistic Regression ensemble.</li>
-            <li>82–88% accuracy, served through a Flask web interface.</li>
-          </ul>
-          <div class="proj-tags"><span>Python</span><span>Flask</span><span>ML</span></div>
-          <div class="proj-links"><a href="#">GitHub →</a></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="wrap">
-    <div class="eyebrow">04 // Mission Log</div>
-    <h2 class="section-title reveal">Experience</h2>
-    <div class="timeline" id="timeline">
-      <div class="t-item">
-        <div class="t-when">Oct 2025 — Present</div>
-        <h4>SDE Intern</h4>
-        <div class="org">Mobrio Studio</div>
-        <ul>
-          <li>Developed a tutor-finding website built exclusively for guitarists.</li>
-          <li>Collaborated with developers and supported technical events.</li>
-        </ul>
-      </div>
-      <div class="t-item">
-        <div class="t-when">Aug 2025 — Nov 2025</div>
-        <h4>Frontend Web Development Intern</h4>
-        <div class="org">IBM (Edunet Skills), Bengaluru</div>
-        <ul>
-          <li>Built responsive UI components with HTML, CSS, JS &amp; Bootstrap.</li>
-          <li>Improved UI consistency and usability across applications.</li>
-        </ul>
-      </div>
-      <div class="t-item">
-        <div class="t-when">Jan 2026 — Feb 2026</div>
-        <h4>Microsoft Azure Intern</h4>
-        <div class="org">Microsoft</div>
-        <ul>
-          <li>Deployed cloud applications using Azure VMs and storage services.</li>
-          <li>Managed and scaled cloud-based applications.</li>
-        </ul>
-      </div>
+    <div class="nav-links-cell" id="navLinksCell">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#game">Simulator</a></li>
+      </ul>
     </div>
 
-    <div class="badges reveal">
-      <div class="badge"><span class="ico">★</span> Reliance Undergraduate Scholar — top 5,000 nationally</div>
-      <div class="badge"><span class="ico">▲</span> Winner — AI India Impact Hackathon, VTU VRIF (2026)</div>
-      <div class="badge"><span class="ico">▲</span> Runner-Up — AI Buildathon, VertechX MVJCE (2025)</div>
-      <div class="badge"><span class="ico">◆</span> President, Inscribe Tech Club, MVJCE</div>
-      <div class="badge"><span class="ico">◆</span> 21-Day DSA Challenge — LeetCode</div>
-    </div>
-  </div>
-</section>
+    <a href="#contact" class="nav-cta-cell" id="navCta">
+      <span>Contact Me</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </nav>
 
-<!-- BLOG -->
-<section id="blog">
-  <div class="wrap">
-    <div class="eyebrow">05 // Transmissions</div>
-    <h2 class="section-title reveal">From the Blog</h2>
-    <p class="section-sub reveal">Notes from the build log. Edit <span class="mono">postData</span> in the script to add your own.</p>
-    <div class="blog-grid" id="blogGrid"></div>
-  </div>
-</section>
+  <main>
 
-<!-- GAME -->
-<section id="game">
-  <div class="wrap">
-    <div class="eyebrow">06 // Simulator</div>
-    <h2 class="section-title reveal">Module Simulator</h2>
-    <p class="section-sub reveal" id="gameSub">Pilot the drone, dodge the incoming exceptions, collect semicolons for points. Arrow keys / A·D, or drag on mobile.</p>
-    <p class="reveal" style="font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--sub); margin-top:-10px; margin-bottom:20px;">
-      Select which game to play: <span id="activeGameSelectorText" style="color:var(--cyan); font-weight:600;">Orbit Run</span>
-    </p>
-    <div class="game-shell reveal">
-      <div class="game-hud">
-        <div class="hud-row">
-          <span class="label">Module</span>
-          <select id="gameSelect" style="background:var(--panel-2); border:1px solid var(--line); color:var(--text); font-family:'JetBrains Mono',monospace; font-size:11px; padding:4px 8px; outline:none; border-radius:var(--radius); cursor:pointer;">
-            <option value="orbit">Orbit Run</option>
-            <option value="datastream">Data Stream</option>
-            <option value="vectordash">Vector Dash</option>
-          </select>
+    <!-- 2. HERO (2 COLUMNS) -->
+    <section class="hero-bento bento-row" id="home" aria-labelledby="heroHeading">
+      <div class="hero-left bg-grid-dark">
+        <div class="boot-badge" id="bootLine">[ SYSTEMS ONLINE ]</div>
+
+        <h1 id="heroHeading">Mussarrat<br>Kittur<span class="accent">.</span></h1>
+
+        <div class="role-cycle" aria-live="polite">
+          <span>&gt;</span>
+          <span id="roleCycle">Full-Stack Developer</span><span class="cursor" aria-hidden="true">&nbsp;</span>
         </div>
-        <div class="hud-row"><span class="label">Score</span><span class="value" id="scoreVal">0</span></div>
-        <div class="hud-row"><span class="label">Best</span><span class="value" id="bestVal">0</span></div>
-        <div class="hud-row"><span class="label">Level</span><span class="value" id="levelVal">1</span></div>
-        <p class="game-desc" id="gameDesc">Score resets when you leave the page — this is a client-side demo. Wire it up to your own backend if you want persistent leaderboards.</p>
-        <button class="btn solid" id="restartBtn" style="width:100%;justify-content:center;">Restart</button>
-      </div>
-      <div class="game-canvas-wrap">
-        <canvas id="gameCanvas" width="640" height="420"></canvas>
-        <div class="game-overlay" id="gameOverlay">
-          <h3 id="overlayTitle">ORBIT RUN</h3>
-          <p id="overlayDesc">Dodge the red bugs. Grab the cyan semicolons. Survive as long as you can — speed ramps up over time.</p>
-          <button class="btn solid" id="startBtn">Start Simulation</button>
-          <div class="keys" id="overlayKeys">
-            <span class="key">←</span><span class="key">→</span><span class="key">A</span><span class="key">D</span>
+
+        <p class="hero-lead">
+          CS undergrad at MVJ College of Engineering building full-stack web apps with the MERN stack, Python, and scikit-learn.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-lime">
+            <span>View Archive</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#game" class="btn">
+            <span>Launch Simulator</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="resume.pdf" download class="btn">
+            <span>Download Resume</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hstat"><b>9.40</b><span>CGPA</span></div>
+          <div class="hstat"><b>5+</b><span>Shipped Projects</span></div>
+          <div class="hstat"><b>3</b><span>Internships</span></div>
+          <div class="hstat"><b>1</b><span>Hackathon Win</span></div>
+        </div>
+
+        <div class="hero-connect">
+          <span class="connect-label">Connect With Me</span>
+          <div class="social-row">
+            <a class="social-btn" href="https://github.com/Mussarrat-cod/" target="_blank" rel="noopener" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a class="social-btn" href="https://www.linkedin.com/in/mussarrat-kittur-8b6aa3295/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a class="social-btn" href="mailto:kitturmussarrat@gmail.com" aria-label="Send email to Mussarrat Kittur">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
+            <a class="social-btn" href="tel:+919353801953" aria-label="Call +91 93538 01953">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-box reveal">
-      <div class="eyebrow" style="justify-content:center;">07 // Open Channel</div>
-      <h2>Let's build something.</h2>
-      <p>Open to internships, collaborations, and interesting problems. Reach out on whichever frequency works for you.</p>
-      <div class="contact-links">
-        <a class="btn solid" href="mailto:kitturmussarrat@gmail.com">Email</a>
-        <a class="btn" href="https://www.linkedin.com/in/mussarrat-kittur-8b6aa3295/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/Mussarrat-cod/" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn ghost" href="tel:+919353801953">+91 93538 01953</a>
+      <div class="hero-right bg-pink">
+        <div class="hero-photo-stage">
+          <div class="hero-lime-offset" aria-hidden="true"></div>
+          <div class="hero-photo-frame">
+            <img src="images/profile.jpeg" class="hero-photo" alt="Mussarrat Kittur portrait photo">
+          </div>
+          <div class="hero-code-card">
+<pre><span class="code-key">&gt; const</span> developer = {
+  name: 'Mussarrat Kittur',
+  college: 'MVJCE',
+  stack: ['MERN', 'Python', 'ML'],
+  club: 'Inscribe'
+};</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS -->
+    <section class="skills-bento bento-row" id="skills" aria-labelledby="skillsHeading">
+      <div class="bento-label-col bg-purple">
+        <span class="eyebrow eyebrow-white">02 // Loadout</span>
+        <h2 id="skillsHeading">Skills</h2>
+        <span class="bento-label-arrow" aria-hidden="true">→</span>
+      </div>
+
+      <div class="skills-content-col">
+        <div class="skills-icon-row" aria-label="Core technologies">
+          <div class="skill-icon-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)"/></svg>
+            <span>React.js</span>
+          </div>
+          <div class="skill-icon-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M9 17V9m4 8c0-2 2-2 2-4s-2-2-2-4"/></svg>
+            <span>JavaScript</span>
+          </div>
+          <div class="skill-icon-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+            <span>Node.js</span>
+          </div>
+          <div class="skill-icon-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h6a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H9v4"/><path d="M17 17h-6a3 3 0 0 1-3-3v-2"/></svg>
+            <span>Python</span>
+          </div>
+          <div class="skill-icon-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"/></svg>
+            <span>MongoDB</span>
+          </div>
+          <div class="skill-icon-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="16" y="10" width="4" height="4"/><rect x="10" y="4" width="4" height="4"/><path d="M2 15h20c-1 4-5 6-10 6s-9-2-10-6z"/></svg>
+            <span>Docker</span>
+          </div>
+          <div class="skill-icon-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 19h12a4 4 0 0 0 1-7.87A6 6 0 0 0 7.1 9.5 4.5 4.5 0 0 0 6 19z"/></svg>
+            <span>Azure / GCP</span>
+          </div>
+          <div class="skill-icon-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg>
+            <span>Scikit-learn</span>
+          </div>
+        </div>
+
+        <div class="skills-panels-grid">
+          <div class="skill-panel">
+            <h4>Languages</h4>
+            <div class="tag-row">
+              <span class="tag">Java (DSA)</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span>
+            </div>
+          </div>
+          <div class="skill-panel">
+            <h4>Web &amp; Backend</h4>
+            <div class="tag-row">
+              <span class="tag">HTML/CSS</span><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span>
+            </div>
+          </div>
+          <div class="skill-panel">
+            <h4>Databases</h4>
+            <div class="tag-row">
+              <span class="tag">MongoDB</span><span class="tag">MySQL</span><span class="tag">Firebase</span><span class="tag">Firestore</span>
+            </div>
+          </div>
+          <div class="skill-panel">
+            <h4>Cloud &amp; DevOps</h4>
+            <div class="tag-row">
+              <span class="tag">GCP</span><span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">Azure</span>
+            </div>
+          </div>
+          <div class="skill-panel">
+            <h4>AI &amp; Data</h4>
+            <div class="tag-row">
+              <span class="tag">Scikit-learn</span><span class="tag">ML</span><span class="tag">AI Chatbots</span><span class="tag">Prompt Eng.</span>
+            </div>
+          </div>
+          <div class="skill-panel">
+            <h4>Concepts</h4>
+            <div class="tag-row">
+              <span class="tag">OOP</span><span class="tag">DSA</span><span class="tag">System Design</span><span class="tag">Auth</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT + EDUCATION -->
+    <section class="about-bento bento-row" id="about" aria-labelledby="aboutHeading">
+      <div class="about-bio-col">
+        <span class="eyebrow">01 // Mission Brief</span>
+        <h2 class="section-title" id="aboutHeading">About the Operator</h2>
+        <div class="about-text">
+          <p>I'm a <b>Computer Science student</b> at MVJ College of Engineering, Bangalore, building my way through full-stack development, machine learning, and anything that lets me ship something people actually use.</p>
+          <p>My comfort zone is the <b>MERN stack</b> — React, Node, Express, MongoDB — but I spend just as much time in <b>Python and scikit-learn</b>, training models and shipping them behind a Flask or Streamlit front door. I care about clean APIs, sane system design, and code that survives contact with real users.</p>
+          <p>Outside of code, I run <b>Inscribe</b>, my college's tech club, and I've helped organize hackathons that pulled in 80+ registrations. I like building things — communities included.</p>
+        </div>
+      </div>
+
+      <div class="about-edu-col">
+        <h3 class="edu-heading">Education</h3>
+        <div class="nb-timeline">
+          <div class="nb-timeline-item">
+            <span class="nb-timeline-when">Sep 2023 — Present</span>
+            <h4>MVJ College of Engineering, Bangalore</h4>
+            <div class="nb-timeline-meta">B.Tech, Computer Science · CGPA 9.40</div>
+          </div>
+          <div class="nb-timeline-item">
+            <span class="nb-timeline-when">Aug 2021 — Apr 2023</span>
+            <h4>ICS Mahesh PU College, Dharwad</h4>
+            <div class="nb-timeline-meta">Pre-University, PCMB · 94%</div>
+          </div>
+          <div class="nb-timeline-item">
+            <span class="nb-timeline-when">Aug 2020 — Mar 2021</span>
+            <h4>Vinay Chikkatti School, Gadag</h4>
+            <div class="nb-timeline-meta">ICSE Matriculation · 79%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED PROJECTS + ACHIEVEMENTS -->
+    <section class="proj-ach-bento bento-row" id="projects" aria-labelledby="projectsHeading">
+      <div class="projects-col">
+        <div class="projects-topbar">
+          <div class="projects-title-wrap">
+            <h2 class="section-title" id="projectsHeading">Featured Projects</h2>
+            <button type="button" class="btn btn-sm" id="projViewAll" aria-expanded="false">
+              <span>View All Projects (5)</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="carousel-arrows" id="projArrows">
+            <button type="button" class="btn btn-icon btn-pink" id="projPrev" aria-label="Previous project">←</button>
+            <button type="button" class="btn btn-icon btn-pink" id="projNext" aria-label="Next project">→</button>
+          </div>
+        </div>
+
+        <div class="proj-grid carousel-mode" id="projGrid">
+
+          <article class="proj-card is-active">
+            <div class="proj-head ml">
+              <div class="proj-head-graphic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V9m6 10V5m6 14v-7" stroke-linecap="round"/></svg>
+                <span class="proj-head-kicker">Machine Learning · 85%+ Accuracy</span>
+              </div>
+            </div>
+            <div class="proj-body">
+              <h3>Loan Prediction System</h3>
+              <ul>
+                <li>ML model predicting loan approval from historical banking data.</li>
+                <li>Logistic Regression, Decision Tree &amp; Random Forest — 85%+ accuracy.</li>
+                <li>Feature engineering + precision/recall/F1 evaluation.</li>
+              </ul>
+              <div class="proj-tags"><span>Python</span><span>scikit-learn</span><span>ML</span></div>
+              <div class="proj-links"><a href="#" class="btn btn-sm">Source →</a></div>
+            </div>
+          </article>
+
+          <article class="proj-card">
+            <div class="proj-head ai has-img">
+              <img src="images/project-jarvis.png" class="proj-img" alt="Jarvis AI assistant UI screenshot">
+            </div>
+            <div class="proj-body">
+              <h3>AI Virtual Assistant — Jarvis Clone</h3>
+              <ul>
+                <li>Python voice assistant for system commands, web search &amp; email.</li>
+                <li>Modular task-handling pipeline built for easy extensibility.</li>
+              </ul>
+              <div class="proj-tags"><span>Python</span><span>Speech Rec.</span><span>NLP</span></div>
+              <div class="proj-links"><a href="https://mussarrat-cod.github.io/Jarvis-like/" target="_blank" rel="noopener" class="btn btn-sm btn-lime">Live Demo →</a></div>
+            </div>
+          </article>
+
+          <article class="proj-card">
+            <div class="proj-head web has-img">
+              <img src="images/project-placement.png" class="proj-img" alt="College Placement Portal UI screenshot">
+            </div>
+            <div class="proj-body">
+              <h3>College Placement Portal</h3>
+              <ul>
+                <li>MERN + Firebase platform connecting students and recruiters.</li>
+                <li>Live at MVJ College of Engineering — real students, real recruiters.</li>
+                <li>Resume analysis + real-time recruiter updates.</li>
+              </ul>
+              <div class="proj-tags"><span>MERN</span><span>Firebase</span><span>ML</span></div>
+              <div class="proj-links"><a href="https://mvjlaunchpad.in/" target="_blank" rel="noopener" class="btn btn-sm btn-lime">Live Demo →</a></div>
+            </div>
+          </article>
+
+          <article class="proj-card">
+            <div class="proj-head ai">
+              <div class="proj-head-graphic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3v18M5 8h10a4 4 0 010 8H5" stroke-linecap="round"/></svg>
+                <span class="proj-head-kicker">Streamlit · Spoonacular API</span>
+              </div>
+            </div>
+            <div class="proj-body">
+              <h3>Recipe Generator</h3>
+              <ul>
+                <li>AI app generating recipes from ingredients on hand.</li>
+                <li>Pulls live data from the Spoonacular API.</li>
+              </ul>
+              <div class="proj-tags"><span>Python</span><span>Streamlit</span><span>API</span></div>
+              <div class="proj-links"><a href="#" class="btn btn-sm">Live Demo →</a></div>
+            </div>
+          </article>
+
+          <article class="proj-card">
+            <div class="proj-head ml">
+              <div class="proj-head-graphic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/></svg>
+                <span class="proj-head-kicker">Flask · NLP Ensemble</span>
+              </div>
+            </div>
+            <div class="proj-body">
+              <h3>Fake Review Detection System</h3>
+              <ul>
+                <li>SVM, Random Forest &amp; Logistic Regression ensemble.</li>
+                <li>82–88% accuracy, served through a Flask web interface.</li>
+              </ul>
+              <div class="proj-tags"><span>Python</span><span>Flask</span><span>ML</span></div>
+              <div class="proj-links"><a href="#" class="btn btn-sm">GitHub →</a></div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="carousel-dots" id="projDots" aria-label="Project slides">
+          <button type="button" class="carousel-dot is-active" data-slide="0" aria-label="Show project 1"></button>
+          <button type="button" class="carousel-dot" data-slide="1" aria-label="Show project 2"></button>
+          <button type="button" class="carousel-dot" data-slide="2" aria-label="Show project 3"></button>
+          <button type="button" class="carousel-dot" data-slide="3" aria-label="Show project 4"></button>
+          <button type="button" class="carousel-dot" data-slide="4" aria-label="Show project 5"></button>
+        </div>
+      </div>
+
+      <aside class="achievements-col bg-lime" id="achievements" aria-labelledby="achievementsHeading">
+        <span class="eyebrow eyebrow-white">Honors</span>
+        <h2 id="achievementsHeading">Achievements</h2>
+        <div class="achievements-stack">
+          <div class="achievement-card"><span class="ico" aria-hidden="true">★</span><span>Reliance Undergraduate Scholar — top 5,000 nationally</span></div>
+          <div class="achievement-card"><span class="ico" aria-hidden="true">▲</span><span>Winner — AI India Impact Hackathon, VTU VRIF (2026)</span></div>
+          <div class="achievement-card"><span class="ico" aria-hidden="true">▲</span><span>Runner-Up — AI Buildathon, VertechX MVJCE (2025)</span></div>
+          <div class="achievement-card"><span class="ico" aria-hidden="true">◆</span><span>President, Inscribe Tech Club, MVJCE</span></div>
+          <div class="achievement-card"><span class="ico" aria-hidden="true">◆</span><span>21-Day DSA Challenge — LeetCode</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 6. EXPERIENCE -->
+    <section class="experience-bento bento-row" id="experience" aria-labelledby="experienceHeading">
+      <div class="bento-label-col bg-pink">
+        <span class="eyebrow eyebrow-white">04 // Mission Log</span>
+        <h2 id="experienceHeading">Experience</h2>
+        <span class="bento-label-arrow" aria-hidden="true">→</span>
+      </div>
+
+      <div class="experience-content-col">
+        <div class="nb-timeline" id="timeline">
+          <div class="nb-timeline-item">
+            <span class="nb-timeline-when">Oct 2025 — Present</span>
+            <h4>SDE Intern — Mobrio Studio</h4>
+            <ul>
+              <li>Developed a tutor-finding website built exclusively for guitarists.</li>
+              <li>Collaborated with developers and supported technical events.</li>
+            </ul>
+          </div>
+          <div class="nb-timeline-item">
+            <span class="nb-timeline-when">Aug 2025 — Nov 2025</span>
+            <h4>Frontend Web Development Intern — IBM (Edunet Skills), Bengaluru</h4>
+            <ul>
+              <li>Built responsive UI components with HTML, CSS, JS &amp; Bootstrap.</li>
+              <li>Improved UI consistency and usability across applications.</li>
+            </ul>
+          </div>
+          <div class="nb-timeline-item">
+            <span class="nb-timeline-when">Jan 2026 — Feb 2026</span>
+            <h4>Microsoft Azure Intern — Microsoft</h4>
+            <ul>
+              <li>Deployed cloud applications using Azure VMs and storage services.</li>
+              <li>Managed and scaled cloud-based applications.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="experience-actions">
+          <a href="resume.pdf" target="_blank" rel="noopener" class="btn">
+            <span>View Full Resume</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BLOG -->
+    <section class="blog-bento bento-row" id="blog" aria-labelledby="blogHeading">
+      <span class="eyebrow">05 // Transmissions</span>
+      <h2 class="section-title" id="blogHeading">From the Blog</h2>
+      <p class="section-sub">Notes from the build log. Edit <span class="mono">postData</span> in the script to add your own.</p>
+      <div class="blog-grid" id="blogGrid"></div>
+    </section>
+
+    <!-- 8. MODULE SIMULATOR -->
+    <section class="game-bento bento-row" id="game" aria-labelledby="gameHeading">
+      <span class="eyebrow eyebrow-pink">06 // Simulator</span>
+      <h2 class="section-title" id="gameHeading">Module Simulator</h2>
+      <p class="section-sub" id="gameSub">Pilot the drone, dodge the incoming exceptions, collect semicolons for points. Arrow keys / A·D, or drag on mobile.</p>
+      <p class="game-selector-note">
+        Select which game to play: <span id="activeGameSelectorText">Orbit Run</span>
+      </p>
+
+      <div class="game-shell">
+        <div class="game-hud">
+          <div class="hud-row">
+            <label class="label" for="gameSelect">Module</label>
+            <select id="gameSelect" class="game-select">
+              <option value="orbit">Orbit Run</option>
+              <option value="datastream">Data Stream</option>
+              <option value="vectordash">Vector Dash</option>
+            </select>
+          </div>
+          <div class="hud-row"><span class="label">Score</span><span class="value" id="scoreVal">0</span></div>
+          <div class="hud-row"><span class="label">Best</span><span class="value" id="bestVal">0</span></div>
+          <div class="hud-row"><span class="label">Level</span><span class="value" id="levelVal">1</span></div>
+          <p class="game-desc" id="gameDesc">Score resets when you leave the page — this is a client-side demo. Wire it up to your own backend if you want persistent leaderboards.</p>
+          <button type="button" class="btn btn-lime" id="restartBtn">Restart →</button>
+        </div>
+
+        <div class="game-canvas-wrap">
+          <canvas id="gameCanvas" width="640" height="420"></canvas>
+          <div class="game-overlay" id="gameOverlay">
+            <h3 id="overlayTitle">ORBIT RUN</h3>
+            <p id="overlayDesc">Dodge the red bugs. Grab the cyan semicolons. Survive as long as you can — speed ramps up over time.</p>
+            <button type="button" class="btn btn-lime" id="startBtn">Start Simulation →</button>
+            <div class="keys" id="overlayKeys">
+              <span class="key">←</span><span class="key">→</span><span class="key">A</span><span class="key">D</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT -->
+    <section class="contact-bento bento-row bg-grid-light" id="contact" aria-labelledby="contactHeading">
+      <div class="contact-inner">
+        <span class="eyebrow eyebrow-white">07 // Open Channel</span>
+        <h2 id="contactHeading">Let's build something.</h2>
+        <p>Open to internships, collaborations, and interesting problems. Reach out on whichever frequency works for you.</p>
+        <div class="contact-links">
+          <a class="btn btn-lime" href="mailto:kitturmussarrat@gmail.com">Email ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/mussarrat-kittur-8b6aa3295/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/Mussarrat-cod/" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="tel:+919353801953">+91 93538 01953</a>
+        </div>
+      </div>
+
+      <svg class="contact-burst" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="50,3 62,25 88,16 77,40 97,53 75,65 84,89 58,79 47,98 37,76 11,83 24,59 4,47 26,35 17,11 42,22" fill="#FF7D9F" stroke="#0A0A0A" stroke-width="4"/>
+      </svg>
+    </section>
+
+  </main>
+
+  <!-- 10. FOOTER (3 CELLS) -->
+  <footer class="site-footer">
+    <div class="footer-logo-cell">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/>
+      </svg>
+      <span>MK // PORTFOLIO.SYS</span>
+    </div>
+
+    <div class="footer-copy-cell">
+      <span>© <span id="year"></span> Mussarrat Kittur · System Status: Online</span>
+    </div>
+
+    <div class="footer-socials-cell">
+      <div class="social-row">
+        <a class="social-btn" href="https://github.com/Mussarrat-cod/" target="_blank" rel="noopener" aria-label="GitHub profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a class="social-btn" href="https://www.linkedin.com/in/mussarrat-kittur-8b6aa3295/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a class="social-btn" href="mailto:kitturmussarrat@gmail.com" aria-label="Send email to Mussarrat Kittur">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16"/><path d="m22 7-10 6L2 7"/></svg>
+        </a>
+        <a class="social-btn" href="tel:+919353801953" aria-label="Call +91 93538 01953">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
       </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<footer>
-  [ MUSSARRAT KITTUR — SYSTEM STATUS: ONLINE ] · <span id="year"></span>
-</footer>
+</div>
 
 <script type="module" src="js/script.js"></script>
 </body>

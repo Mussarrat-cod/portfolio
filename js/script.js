@@ -3,93 +3,43 @@ import mvjMd from '../Blogs/MVJLaunchpad.md?raw';
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* ============ STARFIELD BACKGROUND ============ */
-(function initStarfield() {
-  const canvas = document.getElementById('starfield');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let stars = [];
-  const count = 150;
-  let width = canvas.width = window.innerWidth;
-  let height = canvas.height = window.innerHeight;
-
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    initStars();
-  });
-
-  function initStars() {
-    stars = [];
-    for (let i = 0; i < count; i++) {
-      stars.push({
-        x: (Math.random() - 0.5) * width,
-        y: (Math.random() - 0.5) * height,
-        z: Math.random() * width,
-        r: 0.5 + Math.random() * 1.0
-      });
-    }
-  }
-
-  initStars();
-
-  function animate() {
-    ctx.fillStyle = '#080b14';
-    ctx.fillRect(0, 0, width, height);
-
-    const cx = width / 2;
-    const cy = height / 2;
-
-    for (let i = 0; i < count; i++) {
-      const s = stars[i];
-      s.z -= 1.2;
-
-      if (s.z <= 0) {
-        s.z = width;
-        s.x = (Math.random() - 0.5) * width;
-        s.y = (Math.random() - 0.5) * height;
-      }
-
-      const k = 300 / s.z;
-      const px = s.x * k + cx;
-      const py = s.y * k + cy;
-
-      if (px >= 0 && px <= width && py >= 0 && py <= height) {
-        const size = s.r * k;
-        const opacity = Math.min(1, (1 - s.z / width) * 1.5);
-        ctx.fillStyle = `rgba(79, 227, 232, ${opacity * 0.5})`;
-        ctx.beginPath();
-        ctx.arc(px, py, size > 3 ? 3 : size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    requestAnimationFrame(animate);
-  }
-  animate();
-})();
-
 /* ============ NAVIGATION TOGGLE ============ */
 (function initNav() {
   const navToggle = document.getElementById('navToggle');
+  const navLinksCell = document.getElementById('navLinksCell');
   const navLinks = document.getElementById('navLinks');
+  const navCta = document.getElementById('navCta');
 
-  if (navToggle && navLinks) {
+  function setMenuOpen(open) {
+    if (!navToggle || !navLinksCell) return;
+    navLinksCell.classList.toggle('open', open);
+    if (navCta) navCta.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  }
+
+  if (navToggle && navLinksCell) {
     navToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-      navToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+      const isOpen = navLinksCell.classList.contains('open');
+      setMenuOpen(!isOpen);
     });
 
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        navToggle.textContent = '☰';
+    if (navLinks) {
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenuOpen(false));
       });
-    });
+    }
+    if (navCta) {
+      navCta.addEventListener('click', () => setMenuOpen(false));
+    }
 
     document.addEventListener('click', (e) => {
-      if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
-        navLinks.classList.remove('open');
-        navToggle.textContent = '☰';
+      if (
+        !navToggle.contains(e.target) &&
+        !navLinksCell.contains(e.target) &&
+        (!navCta || !navCta.contains(e.target))
+      ) {
+        setMenuOpen(false);
       }
     });
   }
@@ -99,6 +49,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 (function initRoleCycling() {
   const bootLine = document.getElementById('bootLine');
   const roleCycle = document.getElementById('roleCycle');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (!bootLine && !roleCycle) return;
 
@@ -118,14 +69,20 @@ document.getElementById('year').textContent = new Date().getFullYear();
     'Tech Club President (Inscribe)'
   ];
 
+  if (prefersReducedMotion) {
+    if (bootLine) bootLine.textContent = '[ SYSTEMS ONLINE ]';
+    if (roleCycle) roleCycle.textContent = roles[0];
+    return;
+  }
+
   let bootIndex = 0;
-  
+
   function typeBoot() {
     if (bootIndex < bootMessages.length) {
       const text = bootMessages[bootIndex];
       let charIndex = 0;
       bootLine.textContent = '> ';
-      
+
       function typeChar() {
         if (charIndex < text.length) {
           bootLine.textContent += text[charIndex];
@@ -138,7 +95,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
       }
       typeChar();
     } else {
-      bootLine.innerHTML = '<span style="color:var(--cyan)">[ SYSTEMS ONLINE ]</span>';
+      bootLine.textContent = '[ SYSTEMS ONLINE ]';
       startRoleCycle();
     }
   }
@@ -149,7 +106,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
   function startRoleCycle() {
     if (!roleCycle) return;
-    
+
     function typeRole() {
       const currentRole = roles[roleIndex];
       if (isDeleting) {
@@ -181,6 +138,65 @@ document.getElementById('year').textContent = new Date().getFullYear();
   } else {
     startRoleCycle();
   }
+})();
+
+/* ============ FEATURED PROJECTS CAROUSEL ============ */
+(function initProjectCarousel() {
+  const projGrid = document.getElementById('projGrid');
+  const prevBtn = document.getElementById('projPrev');
+  const nextBtn = document.getElementById('projNext');
+  const dotsWrap = document.getElementById('projDots');
+  const arrowsWrap = document.getElementById('projArrows');
+  const viewAllBtn = document.getElementById('projViewAll');
+
+  if (!projGrid) return;
+
+  const cards = Array.from(projGrid.querySelectorAll('.proj-card'));
+  const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.carousel-dot')) : [];
+  let activeIndex = 0;
+  let showAll = false;
+
+  function renderSlide(index) {
+    activeIndex = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      card.classList.toggle('is-active', i === activeIndex);
+    });
+    dots.forEach((dot, i) => {
+      const active = i === activeIndex;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => renderSlide(activeIndex - 1));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => renderSlide(activeIndex + 1));
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = parseInt(dot.dataset.slide, 10);
+      if (!Number.isNaN(idx)) renderSlide(idx);
+    });
+  });
+
+  if (viewAllBtn) {
+    viewAllBtn.addEventListener('click', () => {
+      showAll = !showAll;
+      projGrid.classList.toggle('carousel-mode', !showAll);
+      projGrid.classList.toggle('all-mode', showAll);
+      if (arrowsWrap) arrowsWrap.style.display = showAll ? 'none' : 'flex';
+      if (dotsWrap) dotsWrap.classList.toggle('hidden', showAll);
+      viewAllBtn.setAttribute('aria-expanded', showAll ? 'true' : 'false');
+      viewAllBtn.innerHTML = showAll
+        ? '<span>Carousel View</span><span aria-hidden="true">←</span>'
+        : `<span>View All Projects (${cards.length})</span><span aria-hidden="true">→</span>`;
+    });
+  }
+
+  renderSlide(0);
 })();
 
 /* ============ DYNAMIC BLOG GENERATION ============ */
@@ -265,15 +281,17 @@ document.getElementById('year').textContent = new Date().getFullYear();
   ];
 
   let modalEl = null;
+  let lastFocusedEl = null;
   function openArticle(key) {
     const art = articles[key];
     if (!art) return;
+    lastFocusedEl = document.activeElement;
     if (!modalEl) {
       modalEl = document.createElement('div');
       modalEl.className = 'blog-modal';
       modalEl.innerHTML = `
-        <div class="blog-modal-panel">
-          <button class="blog-modal-close" aria-label="Close article">×</button>
+        <div class="blog-modal-panel" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle">
+          <button type="button" class="blog-modal-close" aria-label="Close article">×</button>
           <div class="blog-modal-meta"></div>
           <div class="blog-body"></div>
         </div>`;
@@ -284,17 +302,18 @@ document.getElementById('year').textContent = new Date().getFullYear();
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArticle(); });
     }
     modalEl.querySelector('.blog-modal-meta').innerHTML =
-      `<span>[ ${art.date} ]</span><span>[ ${art.readTime} ]</span>`;
-    modalEl.querySelector('.blog-modal-meta').insertAdjacentHTML('afterbegin',
-      `<h2>${art.title}</h2>`);
+      `<h2 id="blogModalTitle">${art.title}</h2><span>[ ${art.date} ]</span><span>[ ${art.readTime} ]</span>`;
     modalEl.querySelector('.blog-body').innerHTML = mdToHtml(art.body);
     modalEl.classList.add('open');
     document.body.style.overflow = 'hidden';
+    const closeBtn = modalEl.querySelector('.blog-modal-close');
+    if (closeBtn) closeBtn.focus();
   }
   function closeArticle() {
-    if (!modalEl) return;
+    if (!modalEl || !modalEl.classList.contains('open')) return;
     modalEl.classList.remove('open');
     document.body.style.overflow = '';
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
   }
 
   const blogGrid = document.getElementById('blogGrid');
@@ -303,10 +322,10 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
     posts.forEach(post => {
       const card = document.createElement('article');
-      card.className = 'blog-card reveal';
+      card.className = 'blog-card';
       const action = post.modal
-        ? `<a href="#" class="read" data-modal="${post.modal}">Read Transmission →</a>`
-        : `<a href="${post.link}" class="read" ${post.link.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>Read Transmission →</a>`;
+        ? `<a href="#" class="btn btn-sm btn-lime read" data-modal="${post.modal}">Read Transmission →</a>`
+        : `<a href="${post.link}" class="btn btn-sm read" ${post.link.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>Read Transmission →</a>`;
       card.innerHTML = `
         <div class="blog-meta">
           <span>[ ${post.date} ]</span>
@@ -324,21 +343,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
       if (link) { e.preventDefault(); openArticle(link.dataset.modal); }
     });
   }
-})();
-
-/* ============ SCROLL REVEALS ============ */
-(function initScrollReveals() {
-  const revealTargets = document.querySelectorAll('.reveal, .t-item');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  revealTargets.forEach(el => io.observe(el));
 })();
 
 /* ============ GAME CONTROLLER & ENGINES ============ */
